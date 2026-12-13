@@ -69,14 +69,68 @@ h2{font-weight:700;font-size:1.9rem;margin-bottom:1.2rem;display:inline-block;bo
 .strip{height:32px;background:repeating-conic-gradient(var(--dark) 0 25%,var(--light) 0 50%) 0 0/64px 64px;border-top:3px solid var(--ink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 footer{color:var(--muted);padding:2rem 0}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skill,.btn-block,.site-link{transition:none}}
+
+/* ===== ANIMATSIYALAR ===== */
+.bar{position:fixed;top:0;left:0;height:6px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:50}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 25%,transparent 0 50%) 0 0/80px 80px;animation:slide 10s linear infinite;z-index:0}
+.hero .container{position:relative;z-index:2}
+@keyframes slide{to{background-position:160px 80px}}
+.fl{position:absolute;bottom:-90px;color:#fff;opacity:.22;pointer-events:none;z-index:1;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-130vh) rotate(360deg)}}
+.ch{display:inline-block;animation:letterIn .7s backwards cubic-bezier(.3,1.7,.5,1),wave 2.4s ease-in-out infinite}
+.word{display:inline-block}
+@keyframes letterIn{from{opacity:0;transform:translateY(-60px) rotate(-40deg) scale(.3)}}
+@keyframes wave{50%{transform:translateY(-8px) rotate(2deg)}}
+#typed{min-height:5.6rem}
+.kn{display:inline-block;animation:rock 2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes rock{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.btn-block:not(.alt){animation:beat 1.6s ease-in-out infinite}
+.btn-block:not(.alt):hover{animation:none}
+@keyframes beat{50%{transform:scale(1.07)}}
+.board{animation:boardFloat 6s ease-in-out infinite}
+@keyframes boardFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+.sq.sel{animation:selp .7s ease-in-out infinite}
+@keyframes selp{50%{transform:scale(.88);filter:brightness(1.15)}}
+.sq.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-60deg)}60%{transform:scale(1.5) rotate(12deg)}100%{transform:none}}
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rvIn .8s var(--d,0s) backwards cubic-bezier(.2,.9,.3,1.25)}
+@keyframes rvIn{from{opacity:0;transform:translateY(50px) scale(.88) rotate(-2deg)}}
+.skill.in:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.stat.in:hover{transform:scale(1.06) rotate(1deg)}
+.stat{transition:transform .2s}
+.skill svg{animation:bounce 2.2s ease-in-out infinite}
+.col-md-4:nth-child(2) .skill svg{animation-delay:.35s}
+.col-md-4:nth-child(3) .skill svg{animation-delay:.7s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.skill:hover svg{animation:spin .8s ease}
+@keyframes spin{to{transform:rotate(360deg) scale(1.2)}}
+.fun .big{display:inline-block;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg) translateX(-6px)}50%{transform:rotate(5deg) translateX(6px)}}
+.fun.rb svg{animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.2)}}
+.site-link .pawn{display:inline-block;animation:wiggle 2.6s ease-in-out infinite}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}92%{transform:rotate(14deg)}}
+.site-link:hover .pawn{animation:jump .5s ease}
+@keyframes jump{40%{transform:translateY(-18px) scale(1.3)}}
+.marquee{overflow:hidden;background:#262421;border-top:3px solid var(--ink);padding:.4rem 0;white-space:nowrap}
+.track{display:inline-block;color:#f5c542;font-size:1.7rem;letter-spacing:.5rem;animation:marq 22s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.p{position:fixed;pointer-events:none;z-index:100;animation:burst .95s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3);opacity:0}}
+.trail{position:fixed;pointer-events:none;z-index:99;font-size:18px;animation:tfade .7s ease-out forwards}
+@keyframes tfade{to{opacity:0;transform:translateY(24px) scale(.2) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
+
 </style>
 </head>
 <body>
+<div class="bar" id="bar"></div>
 
 <nav class="nav-bar py-2">
   <div class="container d-flex align-items-center justify-content-between">
-    <a class="brand" href="#top">♞ Sardor</a>
+    <a class="brand" href="#top"><span class="kn">♞</span> Sardor</a>
     <div class="d-flex align-items-center">
       <a class="link d-none d-sm-inline" href="#haqimda">Men haqimda</a>
       <a class="link d-none d-sm-inline" href="#qiziqish">Qiziqishlarim</a>
@@ -91,8 +145,8 @@ footer{color:var(--muted);padding:2rem 0}
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
-        <h1>Salom, men Sardor! ♟</h1>
-        <p>Men shaxmat va Roblox'ni yaxshi ko'raman. Ko'plab saytlar yaratganman — HTML, CSS va Bootstrap bilan.</p>
+        <h1 id="ttl">Salom, men Sardor! ♟</h1>
+        <p id="typed">Men shaxmat va Roblox'ni yaxshi ko'raman. Ko'plab saytlar yaratganman — HTML, CSS va Bootstrap bilan.</p>
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a class="btn-block" href="#saytlar">Saytlarimni ko'rish</a>
           <a class="btn-block alt" href="https://sardor2015.github.io/Shaxmat/" target="_blank" rel="noopener">Shaxmat saytim ↗</a>
@@ -111,9 +165,9 @@ footer{color:var(--muted);padding:2rem 0}
 <main class="container py-5">
 
   <div class="row g-4 mb-5">
-    <div class="col-4"><div class="stat"><b>3</b><span>ta sayt</span></div></div>
-    <div class="col-4"><div class="stat"><b>64</b><span>ta katak</span></div></div>
-    <div class="col-4"><div class="stat"><b>11</b><span>yosh</span></div></div>
+    <div class="col-4"><div class="stat"><b data-count="3">3</b><span>ta sayt</span></div></div>
+    <div class="col-4"><div class="stat"><b data-count="64">64</b><span>ta katak</span></div></div>
+    <div class="col-4"><div class="stat"><b data-count="11">11</b><span>yosh</span></div></div>
   </div>
 
   <section id="haqimda" class="mb-5">
@@ -187,7 +241,7 @@ footer{color:var(--muted);padding:2rem 0}
 
 </main>
 
-<div class="strip"></div>
+<div class="marquee" aria-hidden="true"><div class="track">♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ♔ ♕ ♖ ♗ ♘ ♙ </div></div>
 <footer>
   <div class="container text-center">© 2026 Sardor Faxriddinov ♟</div>
 </footer>
@@ -211,24 +265,118 @@ footer{color:var(--muted);padding:2rem 0}
     if (r === 7) p = {t: back[c], w: true};
     cells.push(p);
   }
-  var sel = -1, boardEl = document.getElementById('board');
+  var sel = -1, last = -1, boardEl = document.getElementById('board');
   function draw() {
     boardEl.innerHTML = '';
     cells.forEach(function(p, i){
       var b = document.createElement('button');
       var light = (Math.floor(i / 8) + i) % 2 === 0;
-      b.className = 'sq ' + (light ? 'l' : 'd') + (i === sel ? ' sel' : '') + (p ? (p.w ? ' w' : ' b') : '');
+      b.className = 'sq ' + (light ? 'l' : 'd') + (i === sel ? ' sel' : '') + (i === last ? ' pop' : '') + (p ? (p.w ? ' w' : ' b') : '');
       b.textContent = p ? G[p.t] : '';
       b.setAttribute('aria-label', 'Katak ' + 'abcdefgh'[i % 8] + (8 - Math.floor(i / 8)));
       b.onclick = function(){
-        if (sel === -1) { if (p) sel = i; }
-        else { if (i !== sel) { cells[i] = cells[sel]; cells[sel] = null; } sel = -1; }
+        if (sel === -1) { if (p) { sel = i; last = -1; } }
+        else { if (i !== sel) { var cap = !!cells[i]; cells[i] = cells[sel]; cells[sel] = null; last = i; var rc = b.getBoundingClientRect(); burst(rc.left + rc.width / 2, rc.top + rc.height / 2, cap ? 45 : 24); } sel = -1; }
         draw();
       };
       boardEl.appendChild(b);
     });
   }
   draw();
+
+  // ===== ANIMATSIYALAR =====
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PIECES = ['♚','♛','♜','♝','♞','♟','♔','♕','♖','♗','♘','♙'];
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+
+  function burst(x, y, n){
+    if (calm) return;
+    var extra = ['⭐','✨','🟥','🟨'];
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span'); s.className = 'p';
+      s.textContent = Math.random() < .5 ? PIECES[Math.floor(rnd(0, 12))] + '\uFE0E' : extra[Math.floor(rnd(0, 4))];
+      var a = rnd(0, 6.283), d = rnd(60, 210);
+      s.style.cssText = 'left:' + x + 'px;top:' + y + 'px;font-size:' + rnd(14, 30) + 'px;--dx:' + (Math.cos(a) * d) + 'px;--dy:' + (Math.sin(a) * d - 40) + 'px;--r:' + rnd(-540, 540) + 'deg;color:' + (Math.random() < .5 ? '#f5c542' : '#e2231a');
+      document.body.appendChild(s);
+      setTimeout(function(el){ el.remove(); }, 1000, s);
+    }
+  }
+  document.addEventListener('click', function(e){ burst(e.clientX, e.clientY, 10); });
+
+  var lastT = 0;
+  document.addEventListener('pointermove', function(e){
+    if (calm || e.pointerType === 'touch') return;
+    var now = Date.now(); if (now - lastT < 50) return; lastT = now;
+    var s = document.createElement('span'); s.className = 'trail'; s.textContent = '✦';
+    s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+    s.style.color = Math.random() < .5 ? '#f5c542' : '#e2231a';
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 700);
+  });
+
+  var hero = document.getElementById('top');
+  if (!calm) {
+    for (var i = 0; i < 18; i++) {
+      var f = document.createElement('span'); f.className = 'fl';
+      f.textContent = PIECES[i % 12] + '\uFE0E';
+      f.style.cssText = 'left:' + rnd(0, 96) + '%;font-size:' + rnd(28, 70) + 'px;animation-duration:' + rnd(9, 20) + 's;animation-delay:-' + rnd(0, 18) + 's';
+      hero.appendChild(f);
+    }
+  }
+
+  var ttl = document.getElementById('ttl'), words = ttl.textContent.split(' ');
+  ttl.setAttribute('aria-label', words.join(' ')); ttl.textContent = '';
+  var li = 0;
+  words.forEach(function(w, wi){
+    var ws = document.createElement('span'); ws.className = 'word'; ws.setAttribute('aria-hidden', 'true');
+    w.split('').forEach(function(ch){
+      var c = document.createElement('span'); c.className = 'ch'; c.textContent = ch;
+      c.style.animationDelay = (li * 0.05) + 's,' + (1 + li * 0.08) + 's'; li++;
+      ws.appendChild(c);
+    });
+    ttl.appendChild(ws);
+    if (wi < words.length - 1) ttl.appendChild(document.createTextNode(' '));
+  });
+
+  var tp = document.getElementById('typed'), full = tp.textContent;
+  if (!calm) {
+    tp.textContent = '';
+    setTimeout(function(){
+      var k = 0;
+      (function type(){
+        tp.textContent = full.slice(0, k) + (k < full.length ? '▌' : '');
+        if (k++ < full.length) setTimeout(type, 28);
+      })();
+    }, 900);
+  }
+
+  function count(n){
+    var end = +n.dataset.count, st = Date.now();
+    (function step(){
+      var p = Math.min(1, (Date.now() - st) / 1400);
+      n.textContent = Math.round(end * p);
+      if (p < 1) requestAnimationFrame(step);
+    })();
+  }
+  var targets = document.querySelectorAll('.stat,.panel,.skill,.fun,.site-link,h2');
+  targets.forEach(function(el, i){ el.classList.add('rv'); el.style.setProperty('--d', ((i % 4) * 0.12) + 's'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in'); io.unobserve(e.target);
+        var n = e.target.querySelector('[data-count]');
+        if (n && !calm) count(n);
+      });
+    }, {threshold: .15});
+    targets.forEach(function(el){ io.observe(el); });
+  } else { targets.forEach(function(el){ el.classList.add('in'); }); }
+
+  var bar = document.getElementById('bar');
+  addEventListener('scroll', function(){
+    var h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, {passive: true});
 </script>
 </body>
 </html>
